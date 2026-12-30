@@ -2,8 +2,9 @@ services:
   - type: web
     name: rideledger-valuation
     runtime: node
+    region: singapore
     plan: starter
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     disk:
@@ -12,10 +13,8 @@ services:
       sizeGB: 1
     envVars:
       - key: NODE_VERSION
-        value: 22
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: DATA_DIR
         value: /var/data
-      - key: APP_ORIGIN
-        sync: false

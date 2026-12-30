@@ -7,8 +7,8 @@ The repository is ready for a **single Node.js service with persistent SQLite st
 1. Push the source repository to your GitHub account. Include `data/market-model.json`, `data/model-metrics.json`, `package-lock.json` and the source. Do not commit `.env`, database files, local review credentials, `node_modules`, `dist` or test artifacts.
 2. In Render select **New → Blueprint**, connect your repository, and select the supplied `render.yaml`.
 3. Review the paid service/disk selection before confirming. The Blueprint creates a Starter Node service and 1 GB disk mounted at `/var/data`.
-4. Set `APP_ORIGIN` to the exact HTTPS origin assigned to the service, e.g. `https://rideledger-valuation-xyz.onrender.com` (no trailing slash). If the final URL is not known before creation, set it as soon as the service URL is assigned and redeploy/restart before testing login.
-5. Environment: `NODE_ENV=production`, `DATA_DIR=/var/data`, `NODE_VERSION=22`. Render supplies `PORT`. Build command: `npm ci && npm run build`. Start command: `npm start`. Health path: `/api/health`.
+4. The app uses Render's documented `RENDER_EXTERNAL_URL` automatically for same-origin validation. Set `APP_ORIGIN` only to override this for an exact custom HTTPS domain (no trailing slash).
+5. Environment: `NODE_ENV=production`, `DATA_DIR=/var/data`, `NODE_VERSION=22`; Singapore region. Render supplies `PORT`. Build command: `npm ci --include=dev && npm run build`. Start command: `npm start`. Health path: `/api/health`.
 6. Open the HTTPS URL, create a reviewer account, estimate/save/share a bike, then log out and sign back in. Redeploy and verify the saved valuation still exists. Login cookies require HTTPS in production.
 7. Create a separate reviewer account or run `npm run seed:demo` in the service's runtime shell. Store its generated credentials privately and include those with the assessment's deployed URL. Do not put credentials into the repository.
 
@@ -52,3 +52,5 @@ For local environment files, explicitly use `node --env-file=.env server/index.j
 - Authentication includes registration/login/logout. Email verification, email recovery, social login and MFA are not implemented.
 - Historical ML output is deliberately labelled June 2021 data. No new training/download step runs during deployment.
 - No automatic demo account is created on startup. Local accounts are not copied to deployment.
+
+Deployment preparation (2026-12-30): compute plan Starter (0.5 CPU, 512 MB) plus 1 GB persistent disk. Published base rates checked: USD 7/month compute and USD 0.25/GB/month disk, excluding tax, workspace fees and excess usage. No paid service is activated merely by validating or planning the Blueprint. User approval of the concrete plan is required before activation.

@@ -149,7 +149,7 @@ The original publisher-declared CC0 CSV is included in `data/raw/Used_Bikes.csv`
 
 ## Deployment
 
-Use **Render → New → Blueprint**, connect your GitHub repository and use `render.yaml`. This version uses one Node service with a persistent SQLite disk. The Blueprint selects a **paid Starter** service and a 1 GB persistent disk. Set exact HTTPS `APP_ORIGIN`, `NODE_ENV=production` and persistent `DATA_DIR=/var/data`. Build: `npm ci && npm run build`; start: `npm start`; health: `/api/health`.
+Use **Render → New → Blueprint**, connect your GitHub repository and use `render.yaml`. This version uses one Node service with a persistent SQLite disk. The Blueprint selects a **paid Starter** service and a 1 GB persistent disk. The app automatically uses Render's `RENDER_EXTERNAL_URL`; set `APP_ORIGIN` only for a custom-domain override. Use `NODE_ENV=production` and persistent `DATA_DIR=/var/data`. Build: `npm ci --include=dev && npm run build`; start: `npm start`; health: `/api/health`.
 
 A public deployment has not been performed. Free ephemeral filesystem hosting will not preserve accounts/saves for this SQLite architecture. Keep one service instance; managed Postgres is the upgrade path for serverless/multiple replicas. Docker configuration is included but its image build has not been executed locally.
 
