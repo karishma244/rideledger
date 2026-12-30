@@ -36,32 +36,34 @@ async function verifyPassword(password, stored) {
   const actual = await scrypt(password, salt, 64, scryptOptions);
   return timingSafeEqual(actual, Buffer.from(expected, "hex"));
 }
-function session(res, userId) {
+async function session(res, userId) {
   const token = randomBytes(32).toString("hex");
   const expiresAt = Date.now() + 7 * 86400000;
-  db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(Date.now());
-  db.prepare("INSERT INTO sessions VALUES (?, ?, ?)").run(
-    digest(token),
-    userId,
-    expiresAt,
-  );
+  await db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(Date.now());
+  await db
+    .prepare("INSERT INTO sessions VALUES (?, ?, ?)")
+    .run(digest(token), userId, expiresAt);
   res.cookie(cookieName, token, { ...cookieOptions, maxAge: 7 * 86400000 });
 }
-export function authenticate(req, _res, next) {
-  const token = req.headers.cookie
-    ?.split(";")
-    .map((s) => s.trim())
-    .find((s) => s.startsWith(`${cookieName}=`))
-    ?.slice(cookieName.length + 1);
-  if (token && /^[a-f0-9]{64}$/.test(token)) {
-    req.sessionHash = digest(token);
-    req.user = db
-      .prepare(
-        "SELECT users.id, name, email FROM sessions JOIN users ON users.id = sessions.user_id WHERE token_hash = ? AND expires_at > ?",
-      )
-      .get(req.sessionHash, Date.now());
+export async function authenticate(req, _res, next) {
+  try {
+    const token = req.headers.cookie
+      ?.split(";")
+      .map((s) => s.trim())
+      .find((s) => s.startsWith(`${cookieName}=`))
+      ?.slice(cookieName.length + 1);
+    if (token && /^[a-f0-9]{64}$/.test(token)) {
+      req.sessionHash = digest(token);
+      req.user = await db
+        .prepare(
+          "SELECT users.id, name, email FROM sessions JOIN users ON users.id = sessions.user_id WHERE token_hash = ? AND expires_at > ?",
+        )
+        .get(req.sessionHash, Date.now());
+    }
+    next();
+  } catch (error) {
+    next(error);
   }
-  next();
 }
 export function requireUser(req, res, next) {
   if (!req.user)
@@ -103,21 +105,17 @@ authRouter.post("/register", limiter, async (req, res, next) => {
     const id = randomUUID();
     const hash = await hashPassword(password);
     try {
-      db.prepare("INSERT INTO users VALUES (?, ?, ?, ?, ?)").run(
-        id,
-        name,
-        email,
-        hash,
-        Date.now(),
-      );
+      await db
+        .prepare("INSERT INTO users VALUES (?, ?, ?, ?, ?)")
+        .run(id, name, email, hash, Date.now());
     } catch (error) {
-      if (error.code === "SQLITE_CONSTRAINT_UNIQUE")
+      if (["SQLITE_CONSTRAINT_UNIQUE", "23505"].includes(error.code))
         return res.status(409).json({
           error: "An account with that email already exists. Try signing in.",
         });
       throw error;
     }
-    session(res, id);
+    await session(res, id);
     res.status(201).json({ user: { id, name, email } });
   } catch (error) {
     next(error);
@@ -128,7 +126,7 @@ authRouter.post("/login", limiter, async (req, res, next) => {
     const data = credentials.strict().safeParse(req.body);
     if (!data.success)
       return res.status(401).json({ error: "Email or password is incorrect." });
-    const user = db
+    const user = await db
       .prepare("SELECT * FROM users WHERE email = ?")
       .get(data.data.email);
     // Perform the same expensive operation for missing users to reduce timing differences.
@@ -140,20 +138,24 @@ authRouter.post("/login", limiter, async (req, res, next) => {
     if (!user || !valid)
       return res.status(401).json({ error: "Email or password is incorrect." });
     if (req.sessionHash)
-      db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(
-        req.sessionHash,
-      );
-    session(res, user.id);
+      await db
+        .prepare("DELETE FROM sessions WHERE token_hash = ?")
+        .run(req.sessionHash);
+    await session(res, user.id);
     res.json({ user: publicUser(user) });
   } catch (error) {
     next(error);
   }
 });
-authRouter.post("/logout", (req, res) => {
-  if (req.sessionHash)
-    db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(
-      req.sessionHash,
-    );
-  res.clearCookie(cookieName, cookieOptions);
-  res.json({ ok: true });
+authRouter.post("/logout", async (req, res, next) => {
+  try {
+    if (req.sessionHash)
+      await db
+        .prepare("DELETE FROM sessions WHERE token_hash = ?")
+        .run(req.sessionHash);
+    res.clearCookie(cookieName, cookieOptions);
+    res.json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
 });

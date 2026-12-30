@@ -57,7 +57,7 @@ Response: `prediction`, `range`, `baseline`, multiplicative `contributions`, `tr
 - `GET /api/auth/me` -> `{ user: {id,name,email} | null }`
 - `POST /api/auth/logout` body `{}` -> `{ ok: true }`, revokes current session
 
-Name 2-60 characters, valid email up to 254, password 8-128 characters. Passwords use salted Node scrypt (`N=16384,r=8,p=5`); raw passwords are not stored. Raw session tokens are only in cookies; SHA-256 token digests are stored in SQLite. SQL uses bound parameters. Responses never return password hashes.
+Name 2-60 characters, valid email up to 254, password 8-128 characters. Passwords use salted Node scrypt (`N=16384,r=8,p=5`); raw passwords are not stored. Raw session tokens are only in cookies; SHA-256 token digests are stored in the configured database. SQL uses bound parameters. Responses never return password hashes.
 
 ## Account estimates (session required)
 
@@ -72,3 +72,5 @@ Owner ID comes from the session, never from supplied JSON. Saved account prices 
 ## Errors
 
 `400` malformed JSON; `401` missing/invalid login; `403` cross-site mutation; `404` missing/not-owned report; `409` duplicate email or account save limit; `413` oversized body; `422` invalid pricing/registration fields; `429` request limit; `500` unexpected error. Pricing validation also returns `fields: [{field,message}]`. Other errors use `{ error }`.
+
+Storage supports PostgreSQL via DATABASE_URL, with SQLite fallback locally. All database access is awaited and parameterized; public API shapes are the same on both backends.

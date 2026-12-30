@@ -7,6 +7,7 @@ import { savedRouter, sharedEstimate } from "./saved.js";
 import { marketInfo, marketPredict } from "./market.js";
 import { rateLimit } from "express-rate-limit";
 import { comparableListings } from "./comparables.js";
+import { db } from "./database.js";
 
 const app = express();
 app.disable("x-powered-by");
@@ -51,9 +52,14 @@ app.use(
   }),
 );
 app.use(authenticate);
-app.get("/api/health", (_req, res) =>
-  res.json({ status: "ok", modelVersion: "1.0.0" }),
-);
+app.get("/api/health", async (_req, res) => {
+  try {
+    await db.prepare("SELECT 1 AS ready").get();
+    res.json({ status: "ok", modelVersion: "1.0.0" });
+  } catch {
+    res.status(503).json({ status: "unavailable" });
+  }
+});
 app.get("/api/catalog", requireUser, (_req, res) =>
   res.json({ bikes: catalog, currentYear: new Date().getFullYear() }),
 );

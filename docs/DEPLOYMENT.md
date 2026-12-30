@@ -1,56 +1,63 @@
-# Deploy RideLedger
+# Deploy RideLedger on Render's free tier
 
-The repository is ready for a **single Node.js service with persistent SQLite storage**. A public deployment has not been performed. The supplied Render Blueprint uses a paid Starter plan because persistent disks are not available on free web services.
+The current `render.yaml` creates **one free Node web service and one free PostgreSQL database**, both in Singapore. There is no paid compute plan or attached disk. The database URL is wired through Render's `fromDatabase` secret reference, not committed as a credential.
 
-## Render (recommended simplest path)
+## Important free-tier limits
 
-1. Push the source repository to your GitHub account. Include `data/market-model.json`, `data/model-metrics.json`, `package-lock.json` and the source. Do not commit `.env`, database files, local review credentials, `node_modules`, `dist` or test artifacts.
-2. In Render select **New → Blueprint**, connect your repository, and select the supplied `render.yaml`.
-3. Review the paid service/disk selection before confirming. The Blueprint creates a Starter Node service and 1 GB disk mounted at `/var/data`.
-4. The app uses Render's documented `RENDER_EXTERNAL_URL` automatically for same-origin validation. Set `APP_ORIGIN` only to override this for an exact custom HTTPS domain (no trailing slash).
-5. Environment: `NODE_ENV=production`, `DATA_DIR=/var/data`, `NODE_VERSION=22`; Singapore region. Render supplies `PORT`. Build command: `npm ci --include=dev && npm run build`. Start command: `npm start`. Health path: `/api/health`.
-6. Open the HTTPS URL, create a reviewer account, estimate/save/share a bike, then log out and sign back in. Redeploy and verify the saved valuation still exists. Login cookies require HTTPS in production.
-7. Create a separate reviewer account or run `npm run seed:demo` in the service's runtime shell. Store its generated credentials privately and include those with the assessment's deployed URL. Do not put credentials into the repository.
+- Free Render PostgreSQL expires **30 days after creation**. After expiry it is inaccessible unless upgraded; Render documents a 14-day grace period before deletion. No automatic paid upgrade is configured.
+- Free web services sleep after inactivity, so the first request can take longer while the service wakes.
+- Free web hours, outbound bandwidth and build minutes are shared with other services in the workspace. Use within included limits; if a payment method is present, excess bandwidth/build usage can be billed under Render's workspace policy. No paid resource will be provisioned by this Blueprint.
+- This is suitable for a time-limited assessment demo, not a promise of permanent free hosting. Export/migrate the database before expiry if the project must stay available longer.
 
-Only paths under the mounted disk survive a redeploy. Keep `DATA_DIR` pointed at the disk. Run only one service replica. Keep periodic SQLite-consistent backups (the database backup API, not copying a changing WAL database file). Review storage and access before using real customer information.
+Official limits: https://render.com/docs/free
 
-Official references checked for this setup:
+## Deploy from GitHub
 
-- https://render.com/docs/deploy-node-express-app
-- https://render.com/docs/disks
+1. Push this repository to GitHub (source: https://github.com/karishma244/rideledger).
+2. In Render choose **New → Blueprint**, connect the repository, select `main` and `render.yaml`.
+3. Review that **both resource plans are free** and the region is Singapore. There should be no persistent-disk or paid-plan charge in the resource plan.
+4. Apply the plan. The web build command is `npm ci --include=dev && npm run build`; start command is `npm start`; health path is `/api/health`.
+5. Render injects `DATABASE_URL` from the free database and `RENDER_EXTERNAL_URL` for the app origin. The app creates its tables at runtime, and stores accounts, sessions and reports in PostgreSQL.
+6. Wait until the web deployment is Live and the health endpoint returns `status: ok`.
+7. Register an account through the hosted app. Verify login/logout, estimate/save/reload, PDF download, comparison and a public read-only share.
+8. Supply the hosted HTTPS URL and separate reviewer credentials with the assignment. Local SQLite accounts are not automatically copied to the hosted database.
 
-## Docker / another host
+For a custom domain, set `APP_ORIGIN` to the exact HTTPS origin. Otherwise the documented `RENDER_EXTERNAL_URL` is used automatically. Production cookies require HTTPS.
 
-The Dockerfile uses Node 22, serves the app on port 4783 by default and stores SQLite under `/data`. Mount a writable persistent volume at `/data`, set `APP_ORIGIN` to your HTTPS public origin, and place the container behind an HTTPS reverse proxy. The volume must be writable by the non-root `node` user.
+## Local development stays simple
 
-```sh
-docker build -t rideledger .
-```
-
-Configure host port mapping, `PORT`, TLS and the persistent volume in your provider's dashboard. Do not use an ephemeral/serverless function host for this SQLite configuration. A managed Postgres migration is needed for horizontally scaled/serverless deployment.
+Without `DATABASE_URL`, the app keeps using the existing SQLite database under `storage/`. Existing local accounts remain available. To use PostgreSQL locally instead, set `DATABASE_URL` to a provider-authorized connection string. Use TLS for an external connection according to the provider's instructions; never commit a real connection string.
 
 ## Environment variables
 
-| Name          | Local default               | Production                     |
-| ------------- | --------------------------- | ------------------------------ |
-| PORT          | 4783                        | Host-assigned port             |
-| DATA_DIR      | `./storage`                 | Persistent writable disk path  |
-| NODE_ENV      | unset                       | `production`                   |
-| APP_ORIGIN    | request origin              | Exact public HTTPS origin      |
-| DEMO_EMAIL    | `reviewer@rideledger.local` | Optional for manual seeding    |
-| DEMO_PASSWORD | random generated value      | Optional private seed password |
+| Name          | Local default          | Free Render deployment                       |
+| ------------- | ---------------------- | -------------------------------------------- |
+| PORT          | 4783                   | Supplied by Render                           |
+| DATABASE_URL  | unset; SQLite fallback | Secret reference to Render PostgreSQL        |
+| DATA_DIR      | `./storage`            | Not used for account data in PostgreSQL mode |
+| NODE_ENV      | unset                  | `production`                                 |
+| NODE_VERSION  | Installed version      | 22                                           |
+| APP_ORIGIN    | request origin         | Optional custom-domain override              |
+| LISTINGS_FILE | shipped dated sample   | Optional authorized observation export       |
 
-For local environment files, explicitly use `node --env-file=.env server/index.js`; ordinary `npm start` reads shell/host environment variables, not an `.env` parser.
+A local `.env` is only loaded when explicitly starting with `node --env-file=.env server/index.js`. Do not store secrets in the public source repository.
+
+## Data notes
+
+Historical ML coefficients and the dated observation sample ship as read-only source artifacts. Account persistence uses PostgreSQL when configured; it never relies on a free web service's ephemeral filesystem. The application-side PostgreSQL pool is limited to five clients and uses bound parameters. SQLite remains the local fallback; dates are normalized across both backends.
+
+No browser session or local SQLite file is uploaded to production. Create fresh deployed accounts. Back up/migrate production data before the free PostgreSQL expiry. The default Blueprint does not enable paid managed backups or paid storage.
+
+## Docker / another host
+
+The Dockerfile remains available. Configure `DATABASE_URL` for external PostgreSQL, or explicitly attach a persistent volume at `/data` for SQLite. A volume may have its own provider cost. The Docker image build has not been verified locally. Use Node 22, HTTPS, a proper origin and a persistent database for any production host.
 
 ## Operations and boundaries
 
-- The included observed-listing sample is dated, not a live feed. To supply an authorized provider export, see [MARKET_DATA.md](MARKET_DATA.md), put the validated file on the persistent disk and set `LISTINGS_FILE=/var/data/listing-observations.json`. Stale observations deliberately suppress the median.
-
-- The app trusts one reverse proxy in production; this matches the intended single host proxy setup.
-- Sessions are database-backed and expire after seven days; logout revokes the current session.
-- Rate limits are in process memory; they reset on restart and are not a distributed abuse-control system.
-- Authentication includes registration/login/logout. Email verification, email recovery, social login and MFA are not implemented.
-- Historical ML output is deliberately labelled June 2021 data. No new training/download step runs during deployment.
-- No automatic demo account is created on startup. Local accounts are not copied to deployment.
-
-Deployment preparation (2026-12-30): compute plan Starter (0.5 CPU, 512 MB) plus 1 GB persistent disk. Published base rates checked: USD 7/month compute and USD 0.25/GB/month disk, excluding tax, workspace fees and excess usage. No paid service is activated merely by validating or planning the Blueprint. User approval of the concrete plan is required before activation.
+- The app trusts one reverse proxy in production.
+- Sessions expire after seven days; logout revokes the current session.
+- Request limits are process-local and reset on restart.
+- Registration/login/logout work; email verification, email password recovery and MFA are outside this assessment.
+- The 2021 model and dated observations are not live-market forecasts.
+- No new model training runs during deployment.
+- Avoid placing fresh private feed exports on the ephemeral filesystem without a durable external source.

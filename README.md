@@ -29,16 +29,16 @@ The first screen is authentication. The estimator becomes available after sign-i
 
 ## Technical approach
 
-| Layer          | Implementation                                                                |
-| -------------- | ----------------------------------------------------------------------------- |
-| Frontend       | React 18, Vite, CSS/SVG illustration and responsive motion                    |
-| Backend        | Express JSON API with Zod validation                                          |
-| Storage        | SQLite through better-sqlite3; parameterized queries and owner-scoped reports |
-| Authentication | Salted scrypt passwords, opaque database sessions, HttpOnly/SameSite cookies  |
-| Main pricing   | Deterministic sequential adjustments with reconciled rupee amounts            |
-| Historical ML  | Offline Python/scikit-learn training; exported coefficients served by Node    |
-| Reports        | PDF-only downloads; public token-based read-only snapshots                    |
-| Checks         | Node test runner and Playwright desktop/mobile/API tests                      |
+| Layer          | Implementation                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| Frontend       | React 18, Vite, CSS/SVG illustration and responsive motion                                         |
+| Backend        | Express JSON API with Zod validation                                                               |
+| Storage        | PostgreSQL for free hosting; local SQLite fallback; parameterized queries and owner-scoped reports |
+| Authentication | Salted scrypt passwords, opaque database sessions, HttpOnly/SameSite cookies                       |
+| Main pricing   | Deterministic sequential adjustments with reconciled rupee amounts                                 |
+| Historical ML  | Offline Python/scikit-learn training; exported coefficients served by Node                         |
+| Reports        | PDF-only downloads; public token-based read-only snapshots                                         |
+| Checks         | Node test runner and Playwright desktop/mobile/API tests                                           |
 
 ## Run locally
 
@@ -67,7 +67,7 @@ Open **http://localhost:4783**. Express serves the compiled React app and JSON A
 - A dated source-observation panel, matching rules, duplicate removal, source links and honest insufficient-evidence states.
 - Real historical model: 113 supported bike names, city/age/km/owners, visible held-out metrics and limitations.
 - Keyboard support, reduced-motion preference, restrained transitions and desktop/mobile layouts.
-- Render Blueprint, Dockerfile and deployment guide with persistent database storage.
+- Free Render web + PostgreSQL Blueprint, Dockerfile and deployment guide. The free database expires after 30 days.
 
 ## Understand the three price paths
 
@@ -149,9 +149,11 @@ The original publisher-declared CC0 CSV is included in `data/raw/Used_Bikes.csv`
 
 ## Deployment
 
-Use **Render → New → Blueprint**, connect your GitHub repository and use `render.yaml`. This version uses one Node service with a persistent SQLite disk. The Blueprint selects a **paid Starter** service and a 1 GB persistent disk. The app automatically uses Render's `RENDER_EXTERNAL_URL`; set `APP_ORIGIN` only for a custom-domain override. Use `NODE_ENV=production` and persistent `DATA_DIR=/var/data`. Build: `npm ci --include=dev && npm run build`; start: `npm start`; health: `/api/health`.
+The current Render Blueprint provisions **free web compute + free PostgreSQL**, with no paid disk or paid compute plan. `DATABASE_URL` selects PostgreSQL; local development without it uses SQLite. The app uses Render's documented `RENDER_EXTERNAL_URL` automatically for same-origin validation.
 
-A public deployment has not been performed. Free ephemeral filesystem hosting will not preserve accounts/saves for this SQLite architecture. Keep one service instance; managed Postgres is the upgrade path for serverless/multiple replicas. Docker configuration is included but its image build has not been executed locally.
+**Free-tier limits:** the web service sleeps when idle, and Render's free PostgreSQL expires **30 days after creation**. Workspace usage allowances are shared. This is a time-limited assessment deployment, not permanent free production hosting. No automatic paid upgrade is configured. Read [DEPLOYMENT.md](docs/DEPLOYMENT.md) and [Render's free-tier limits](https://render.com/docs/free).
+
+Build: `npm ci --include=dev && npm run build`; start: `npm start`; health: `/api/health`. Register a fresh deployed reviewer account rather than uploading the local SQLite database.
 
 ## Source layout
 
@@ -164,7 +166,7 @@ server/pricing.js     Pure validated pricing engine
 server/market.js      Exported Ridge inference
 server/comparables.js Matching, freshness and source validation
 server/auth.js        Passwords and sessions
-server/database.js    SQLite schema
+server/database.js    PostgreSQL / SQLite adapter and schema
 server/saved.js       Account reports and public shares
 server/index.js       HTTP API and production static hosting
 scripts/              Training, feed import, seeding, source packaging
