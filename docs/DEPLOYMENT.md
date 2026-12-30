@@ -61,3 +61,12 @@ The Dockerfile remains available. Configure `DATABASE_URL` for external PostgreS
 - The 2021 model and dated observations are not live-market forecasts.
 - No new model training runs during deployment.
 - Avoid placing fresh private feed exports on the ephemeral filesystem without a durable external source.
+
+## Current assessment deployment
+
+- URL: https://rideledger-2by7.onrender.com
+- Render web plan: free; region: Singapore
+- PostgreSQL plan: free; expires January 29, 2027
+- Source commit used for verified deployment: `6c27ad64aebd9667723f2b00e0a3db328134fd42`
+- Runtime verified with real PostgreSQL-backed authentication, saved reports and browser PDF download.
+- Reviewer credentials are separate from source. This repository contains no live database connection URL or password.

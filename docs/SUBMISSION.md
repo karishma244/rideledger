@@ -33,14 +33,18 @@ Added features support the original problem: detailed assessment, simulator, com
 | Setup instructions                  | README                                                                           |
 | Pricing write-up and trade-offs     | PRICING.md, MODEL_CARD.md                                                        |
 | Deployment setup                    | render.yaml, Dockerfile, DEPLOYMENT.md                                           |
-| URL and test credentials            | To be supplied after user deployment; local reviewer registration/seeding works  |
+| URL and test credentials            | Live URL in README; deployed reviewer credentials supplied separately            |
 
 ## Scope honesty
 
-No public deployment URL is claimed. Current catalog prices are illustrative, not live scraped dealer prices. Historical data is June 2021 and cannot establish current sale prices. Model gain over a simple baseline is modest; metrics are reported rather than an invented accuracy percentage. Authentication is functional; email delivery/recovery/MFA are outside this assessment scope.
+Live application: https://rideledger-2by7.onrender.com. Current catalog prices are illustrative, not live scraped dealer prices. Historical data is June 2021 and cannot establish current sale prices. Model gain over a simple baseline is modest; metrics are reported rather than an invented accuracy percentage. Authentication is functional; email delivery/recovery/MFA are outside this assessment scope.
 
 ## Delivering the submission
 
 Submit source repository, deployed HTTPS URL, separately shared reviewer credentials, and README plus docs. Keep SQLite files, environment secrets, reviewer passwords and test artifacts out of the source submission. The historical original CSV is included under the publisher-declared CC0 license, with attribution and source links in the model card.
 
 The default screen is now full-page login/signup. Register or sign in before reviewing the estimator. Logout returns to login. PDF is the only report download format. Shared links expose read-only snapshots without estimator access.
+
+## Verified hosted result
+
+Render Free web service and Free PostgreSQL are live in Singapore. Hosted checks passed: HTTPS health, login-required entry, signup, Secure/HttpOnly cookie, valuation, saved-report reload from PostgreSQL, logout/login persistence, public share and revocation, historical inference and a real browser PDF download. Free database expiry: January 29, 2027; idle web sleep applies.

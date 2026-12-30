@@ -6,9 +6,11 @@ An explainable used-bike valuation app, built for a software engineering interns
 
 **Source:** [github.com/karishma244/rideledger](https://github.com/karishma244/rideledger)
 
-**Deployment status:** local build verified; public application deployment is pending. The GitHub repository is source code, not the hosted app URL.
+**Live application:** [rideledger-2by7.onrender.com](https://rideledger-2by7.onrender.com)
 
-1. Install and start the app with the commands below.
+**Hosting:** Render Free web service + Free PostgreSQL. The free database expires on **January 29, 2027**. The service may need time to wake after inactivity. Reviewer credentials are supplied separately, not published in this repository.
+
+1. Open the live application, or install/start a local copy with the commands below.
 2. Create an account on the first screen, or run `npm run seed:demo` for a generated local reviewer login.
 3. Complete **Bike → History → Review**, calculate the prefilled bike and expand the price adjustments.
 4. Try the scenario simulator, PDF download, saved-estimate comparison and revocable read-only sharing.
@@ -175,7 +177,7 @@ tests/                Unit and browser/API tests
 docs/                 Submission and technical notes
 ```
 
-Email verification, password-recovery email, social login and MFA are outside this assessment. No existing current-market API credentials have been supplied. Accounts and shares are functional locally and use the database; deployment is the remaining user action.
+Email verification, password-recovery email, social login and MFA are outside this assessment. No existing current-market API credentials have been supplied. Accounts and shares are functional locally and use the database; the hosted PostgreSQL deployment has been verified.
 
 ## Login-first access
 

@@ -12,8 +12,10 @@ Verified locally on Windows, Node.js 20.20.2, Python 3.12, Chromium through Play
 
 The test database is separate from the local app database. Test accounts and generated artifacts are ignored by Git and excluded from the submission archive.
 
-Public deployment and Docker image build have not been executed. Hosting/TLS, persistent disk and exact `APP_ORIGIN` must be configured during deployment. See DEPLOYMENT.md. Authenticated reviewer accounts can be registered normally or generated with `npm run seed:demo` in the target runtime.
+Public deployment is verified at https://rideledger-2by7.onrender.com using free Render compute and PostgreSQL. Docker image build remains unverified. The hosted app uses Render's canonical HTTPS origin and external PostgreSQL rather than an ephemeral SQLite file.
 
 Latest UI verification: the research study is open on initial load. Shared animated SVG branding, desktop/mobile themed sign-in and registration, password visibility, login-first entry and logout return and keyboard dismissal were verified. Browser concurrency is capped at three to reduce local CPU contention.
 
 Login-first update: anonymous app entry renders the full-page account screen; estimator/catalog/historical/comparable APIs require a server session. Public report tokens render a separate read-only page. Logout returns to sign-in. TXT export was removed and download tests verify .pdf output.
+
+Hosted PostgreSQL smoke verification passed on December 30, 2026: HTTPS health, anonymous access rejected, account creation, Secure HttpOnly session cookie, factor reconciliation, save/reload, public read-only share, revocation, logout/login with retained report, historical prediction, browser sign-in rendering and a downloaded PDF with the correct file signature. Free database expiry is January 29, 2027. No production restart/redeploy persistence simulation was performed; data is stored in the separate PostgreSQL instance.
