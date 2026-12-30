@@ -1,0 +1,52 @@
+[
+  {
+    "input": {
+      "model": "Yamaha Fazer 150cc",
+      "city": "Bangalore",
+      "age": 9,
+      "km": 24000,
+      "owners": 1
+    },
+    "prediction": 39473
+  },
+  {
+    "input": {
+      "model": "Royal Enfield Bullet Twinspark 350cc",
+      "city": "Delhi",
+      "age": 8,
+      "km": 56968,
+      "owners": 1
+    },
+    "prediction": 62574
+  },
+  {
+    "input": {
+      "model": "Royal Enfield Classic Desert Storm 500cc",
+      "city": "Mumbai",
+      "age": 5,
+      "km": 14307,
+      "owners": 1
+    },
+    "prediction": 135377
+  },
+  {
+    "input": {
+      "model": "Bajaj Discover 100cc",
+      "city": "Bangalore",
+      "age": 16,
+      "km": 26527,
+      "owners": 1
+    },
+    "prediction": 14444
+  },
+  {
+    "input": {
+      "model": "Royal Enfield Thunderbird 350cc",
+      "city": "Delhi",
+      "age": 5,
+      "km": 14000,
+      "owners": 1
+    },
+    "prediction": 104111
+  }
+]

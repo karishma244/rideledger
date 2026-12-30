@@ -1,0 +1,20 @@
+{
+  "sourceName": "Royal Enfield Reown",
+  "sourceUrl": "https://www.royalenfield.com/in/en/reown/buy/",
+  "observedAt": "2026-12-30",
+  "scope": "Small manually reviewed factual sample from the public manufacturer page. Listing creation dates, unique listing URLs, city and current availability were not supplied by the extracted page. The page also displayed an error state. These are source observations, not verified active listings or a licensed bulk feed.",
+  "rows": [
+    {"id":"reown-h23-12925","make":"Royal Enfield","model":"Hunter 350","year":2023,"yearType":"manufacture","km":12925,"owners":1,"price":170000,"city":null},
+    {"id":"reown-h23-12696","make":"Royal Enfield","model":"Hunter 350","year":2023,"yearType":"manufacture","km":12696,"owners":1,"price":165000,"city":null},
+    {"id":"reown-h23-30439","make":"Royal Enfield","model":"Hunter 350","year":2023,"yearType":"manufacture","km":30439,"owners":1,"price":155000,"city":null},
+    {"id":"reown-h23-14813","make":"Royal Enfield","model":"Hunter 350","year":2023,"yearType":"manufacture","km":14813,"owners":1,"price":145000,"city":null},
+    {"id":"reown-h23-15103","make":"Royal Enfield","model":"Hunter 350","year":2023,"yearType":"manufacture","km":15103,"owners":1,"price":165000,"city":null},
+    {"id":"reown-h23-11381","make":"Royal Enfield","model":"Hunter 350","year":2023,"yearType":"manufacture","km":11381,"owners":1,"price":170000,"city":null},
+    {"id":"reown-h24-13402","make":"Royal Enfield","model":"Hunter 350","year":2024,"yearType":"manufacture","km":13402,"owners":1,"price":160999,"city":null},
+    {"id":"reown-h22-11893","make":"Royal Enfield","model":"Hunter 350","year":2022,"yearType":"manufacture","km":11893,"owners":1,"price":162000,"city":null},
+    {"id":"reown-c23-7421","make":"Royal Enfield","model":"Classic 350","year":2023,"yearType":"manufacture","km":7421,"owners":1,"price":178000,"city":null},
+    {"id":"reown-c20-15114","make":"Royal Enfield","model":"Classic 350","year":2020,"yearType":"manufacture","km":15114,"owners":1,"price":160000,"city":null},
+    {"id":"reown-c18-24939","make":"Royal Enfield","model":"Classic 350","year":2018,"yearType":"manufacture","km":24939,"owners":1,"price":140000,"city":null},
+    {"id":"reown-c18-21276","make":"Royal Enfield","model":"Classic 350","year":2018,"yearType":"manufacture","km":21276,"owners":1,"price":138000,"city":null}
+  ]
+}

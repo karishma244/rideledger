@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.tools/
+.env
+coverage/
+test-results/
+playwright-report/
+output/
+storage/
+data/used-bikes.zip
+test-storage/
+LOCAL_REVIEW_CREDENTIALS.txt
+*-Submission.zip

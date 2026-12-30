@@ -1,0 +1,432 @@
+.hero {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.hero-copy > * {
+  animation: editorial-enter 0.8s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+.hero-copy > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+.hero-copy > :nth-child(5) {
+  animation-delay: 0.4s;
+}
+.hero h1 em {
+  position: relative;
+  display: inline-block;
+}
+.hero h1 em:after {
+  content: "";
+  position: absolute;
+  left: 1%;
+  right: 0;
+  bottom: -5px;
+  height: 9px;
+  border-top: 2px solid #c38b6c;
+  border-radius: 50%;
+  transform-origin: left;
+  animation: ink-line 1s 0.65s both;
+  opacity: 0.65;
+}
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  margin-top: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9b5b3f;
+  padding: 9px 0;
+}
+.hero-cta > svg {
+  transition: transform 0.3s;
+}
+.hero-cta:hover > svg {
+  transform: translateX(5px);
+}
+.hero-cta > span {
+  margin-left: 6px;
+  border-left: 1px solid #dcc6b3;
+  padding-left: 17px;
+  color: #ad927b;
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
+}
+.hero-art {
+  isolation: isolate;
+}
+.bike-stage {
+  width: 100%;
+  z-index: 2;
+  translate: var(--art-x, 0px) var(--art-y, 0px);
+  transition: translate 0.4s ease-out;
+  animation: bike-breathe 7s ease-in-out 1.2s infinite;
+}
+.bike-stage .motorcycle {
+  display: block;
+}
+.orbit-one {
+  border-style: dashed;
+  animation: orbit-drift 65s linear infinite;
+}
+.orbit-two {
+  box-shadow:
+    0 0 0 20px #ead8c51f,
+    0 0 0 42px #ead8c512;
+  animation: halo-breathe 8s ease-in-out infinite;
+}
+.art-spark {
+  position: absolute;
+  z-index: 3;
+  color: #bf8b67;
+  pointer-events: none;
+  animation: sparkle-drift 5s ease-in-out infinite;
+}
+.spark-one {
+  top: 50px;
+  left: 20%;
+  font-size: 25px;
+}
+.spark-two {
+  right: 13%;
+  bottom: 63px;
+  font-size: 24px;
+  animation-delay: -2s;
+}
+.edition-stamp {
+  position: absolute;
+  right: 35px;
+  top: 21px;
+  z-index: 4;
+  width: 84px;
+  height: 84px;
+  border: 1px solid #cba889;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  background: #f9eee1a8;
+  transform: rotate(12deg);
+  animation: stamp-enter 1s 0.55s both;
+}
+.edition-stamp span {
+  font-size: 5px;
+  letter-spacing: 1px;
+  color: #ad825f;
+}
+.edition-stamp strong {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+  color: #9f6542;
+}
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.7s var(--reveal-delay, 0ms),
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+.form-card,
+.result-card,
+.trust-card {
+  animation: none;
+}
+.form-card {
+  transition:
+    box-shadow 0.35s,
+    border-color 0.35s,
+    opacity 0.7s,
+    translate 0.7s;
+}
+.form-card:focus-within {
+  border-color: #d5b194;
+  box-shadow: 0 16px 45px #81502d0c;
+}
+.condition {
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.condition:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px #81502d0b;
+}
+.condition.selected .radio-dot {
+  animation: select-pop 0.3s ease;
+}
+.estimate-button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.estimate-button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #fff2 45%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.estimate-button:hover:after {
+  transform: translateX(130%);
+  transition: transform 0.9s;
+}
+.estimate-button:hover:not(:disabled) {
+  box-shadow: 0 7px 20px #a8583b28;
+}
+.estimate-button > svg {
+  transition: transform 0.25s;
+}
+.estimate-button:hover > svg {
+  transform: translateX(4px);
+}
+.estimate-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.saved-button,
+.account-actions .sign-in,
+.result-actions button {
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    border-color 0.25s;
+}
+.saved-button:hover,
+.account-actions .sign-in:hover,
+.result-actions button:hover {
+  background: #ecd7c45c;
+  border-color: #c99875;
+  transform: translateY(-2px);
+}
+.trust-card:hover {
+  box-shadow: 0 9px 25px #81502d09;
+}
+.factor-detail[open] p,
+.inspection[open] .inspection-body,
+.market-result {
+  animation: detail-enter 0.35s ease both;
+}
+.factor-detail summary {
+  transition:
+    color 0.2s,
+    padding 0.2s;
+}
+.factor-detail summary:hover {
+  color: #975333;
+  padding-left: 4px;
+}
+.factor-detail summary svg {
+  transition: transform 0.25s;
+}
+.range-track i {
+  animation: marker-pop 0.55s 0.2s both;
+}
+.scenario-result > strong {
+  font-variant-numeric: tabular-nums;
+}
+.market-calculator {
+  box-shadow: 5px 6px 0 #ddc1a52a;
+}
+.market-intro h2 {
+  text-wrap: balance;
+}
+.modal-backdrop {
+  animation: backdrop-enter 0.2s ease;
+}
+.modal {
+  animation: dialog-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes editorial-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ink-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes bike-breathe {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.25deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.35deg);
+  }
+}
+@keyframes halo-breathe {
+  50% {
+    transform: scale(1.04);
+    opacity: 0.8;
+  }
+}
+@keyframes orbit-drift {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sparkle-drift {
+  50% {
+    transform: translateY(-7px) rotate(15deg);
+    opacity: 0.45;
+  }
+}
+@keyframes stamp-enter {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    rotate: -15deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes select-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes marker-pop {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 36px;
+  }
+  .hero-cta {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+  .hero-cta > span {
+    font-size: 6px;
+    padding-left: 12px;
+  }
+  .edition-stamp {
+    width: 65px;
+    height: 65px;
+    top: 5px;
+    right: 27px;
+  }
+  .edition-stamp strong {
+    font-size: 18px;
+  }
+  .edition-stamp span {
+    font-size: 4px;
+  }
+  .spark-one {
+    top: 35px;
+    left: 15%;
+    font-size: 20px;
+  }
+  .spark-two {
+    right: 9%;
+    bottom: 50px;
+  }
+  .hero-art {
+    overflow: visible;
+  }
+  .bike-stage {
+    width: 100%;
+  }
+  .bike-stage .motorcycle {
+    width: 100%;
+  }
+  .hero h1 em:after {
+    height: 6px;
+    bottom: -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    translate: none;
+  }
+  .bike-stage {
+    translate: none !important;
+  }
+  .hero h1 em:after {
+    transform: none;
+  }
+  .condition:hover,
+  .saved-button:hover,
+  .result-actions button:hover {
+    transform: none;
+  }
+}

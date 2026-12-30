@@ -1,0 +1,11 @@
+node_modules
+.git
+.tools
+.env
+storage
+test-storage
+output
+test-results
+dist
+data/raw
+data/*.zip
