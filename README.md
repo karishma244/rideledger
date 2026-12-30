@@ -2,11 +2,51 @@
 
 An explainable used-bike valuation app, built for a software engineering internship assessment. Editorial ivory/espresso/terracotta design, a three-step worksheet and a readable valuation ledger.
 
+## Reviewer quick start
+
+**Source:** [github.com/karishma244/rideledger](https://github.com/karishma244/rideledger)
+
+**Deployment status:** local build verified; public application deployment is pending. The GitHub repository is source code, not the hosted app URL.
+
+1. Install and start the app with the commands below.
+2. Create an account on the first screen, or run `npm run seed:demo` for a generated local reviewer login.
+3. Complete **Bike → History → Review**, calculate the prefilled bike and expand the price adjustments.
+4. Try the scenario simulator, PDF download, saved-estimate comparison and revocable read-only sharing.
+5. Review the dated source evidence and the open historical study. The main estimator is explainable and rule-based; historical ML is an additional experiment.
+
+## Screenshots
+
+The first screen is authentication. The estimator becomes available after sign-in.
+
+![RideLedger sign-in screen](docs/screenshots/sign-in.png)
+
+<details>
+<summary>View the estimator and valuation worksheet</summary>
+
+![RideLedger estimator](docs/screenshots/estimator.png)
+
+</details>
+
+## Technical approach
+
+| Layer          | Implementation                                                                |
+| -------------- | ----------------------------------------------------------------------------- |
+| Frontend       | React 18, Vite, CSS/SVG illustration and responsive motion                    |
+| Backend        | Express JSON API with Zod validation                                          |
+| Storage        | SQLite through better-sqlite3; parameterized queries and owner-scoped reports |
+| Authentication | Salted scrypt passwords, opaque database sessions, HttpOnly/SameSite cookies  |
+| Main pricing   | Deterministic sequential adjustments with reconciled rupee amounts            |
+| Historical ML  | Offline Python/scikit-learn training; exported coefficients served by Node    |
+| Reports        | PDF-only downloads; public token-based read-only snapshots                    |
+| Checks         | Node test runner and Playwright desktop/mobile/API tests                      |
+
 ## Run locally
 
 Node.js 22 LTS recommended. No API key or Python server is required at runtime.
 
 ```sh
+git clone https://github.com/karishma244/rideledger.git
+cd rideledger
 npm ci
 npm run build
 npm start
@@ -49,6 +89,21 @@ npm run seed:demo
 
 The command prints a generated password once; existing accounts are not changed. Optional `DEMO_EMAIL`/`DEMO_PASSWORD` shell environment variables control seeding. Credentials and local database files must not be committed or included in the source submission.
 
+## Pricing example
+
+For the included Classic 350 Halcyon example in reference year 2026: registration 2023, 24,000 km, first owner, good condition, complete service history, active insurance and no major accident:
+
+```text
+Illustrative new-bike reference: INR 195,919
+Age retention: 0.80 x 0.90^2
+Service record adjustment: x 1.03
+Indicative value: INR 130,764
+Dealer buying estimate: INR 117,688
+Suggested listing price: INR 137,302
+```
+
+Each displayed adjustment is the change in the rounded running total, so the breakdown reconciles to the result. This is a transparent heuristic, not a verified current dealer quote. Full rules and trade-offs are in [PRICING.md](docs/PRICING.md).
+
 ## Tests
 
 ```sh
@@ -57,6 +112,8 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
+
+The latest local checks passed: **14 unit/model tests, 13 browser/API tests, and a production build**. See [VALIDATION.md](docs/VALIDATION.md) for scope and untested deployment boundaries.
 
 Unit tests cover price arithmetic, bounds, inspection, inference parity, comparable matching, duplicates and freshness. Browser/API tests use a separate port 4790 and `test-storage/` database. They exercise the three steps, reset, desktop/mobile, accounts, sharing, PDF, simulator, comparison and historical exploration.
 
